@@ -1,0 +1,11 @@
+# Abstract
+We all have personal experience with customer support chatbots in e-commerce, f-commerce, or s-commerce platforms. Have you ever wondered why these platforms still use outdated chatbots that barely understand user queries or just answer predefined questions? What are the difficulties in implementing the RAG chatbot in production that can answer general questions, product/service queries, and user-specific order queries? Actually, it comes with some major challenges like latency, accuracy, and data privacy. This type of RAG chatbot should have access to the vector DB of order, product, service, etc. Where the first concern is if user A pretends to be user B, the chatbot might leak the data of user B. Another concern is that searching through multiple vector DB collections and lots of records might significantly increase latency and decrease accuracy. Although vector databases support filtering with metadata, in an automated system, we can not determine which metadata is present in each query—other than some fixed metadata such as user ID, time, etc.
+
+In this session, I'll demonstrate following LLM-based techniques using a fine-tuned EXAONE-3.5-2.4B model to address the key challenges:
+1. Control and Routing: Analyzes query intent and categorizes it into general, admin, product, order, existing customer support, etc. Then it determines whether to perform RAG or not and prioritizes the vector DB collections.
+2. Metadata Extraction: Extracts named entities from queries based on vector DB metadata for dynamic filtering.
+3. Search Optimization: Generates chroma-db filter snippet and does query fusion.
+4. Retrieval Verification: Evaluates retrieved knowledge and verifies data leakage is not happening.
+
+Finally, attendees will learn how to tackle the key challenges and build a production-ready RAG chatbot. I will also explain the code and show a demo for better understanding. If an attendee knows Python and basic ML and has heard about the terms Chatbot, LLMs, and RAG before, then it’s enough to grasp the session.
+Tools: Chroma, Langchain, Transformers, Pandas, Flask
